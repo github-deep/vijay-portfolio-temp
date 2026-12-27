@@ -4,7 +4,7 @@ import { siteConfig } from '../../data/siteConfig';
 const pathname = Astro.url.pathname;
 
 const navLinks = [
-  { label: 'Work', href: '/portfolio' },
+  { label: 'Explore', href: '/portfolio' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -45,7 +45,8 @@ const navLinks = [
         </svg>
       </button>
 
-      <button class="navbar__menu-btn" id="menu-toggle" aria-label="Toggle menu">
+      <button class="navbar__menu-btn" id="menu-toggle" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span></span>
         <span></span>
         <span></span>
       </button>
@@ -152,8 +153,8 @@ const navLinks = [
     background: var(--bg-secondary);
   }
 
-  [data-theme="light"] .icon-sun { display: none; }
-  [data-theme="dark"] .icon-moon { display: none; }
+  :global([data-theme="light"]) .icon-sun { display: none; }
+  :global([data-theme="dark"]) .icon-moon { display: none; }
 
   .navbar__menu-btn {
     display: none;
@@ -174,12 +175,13 @@ const navLinks = [
     transform-origin: center;
   }
 
+  .navbar__menu-btn.open span:nth-child(2) {opacity:0}
   .navbar__menu-btn.open span:first-child {
-    transform: translateY(3.25px) rotate(45deg);
+    transform: translateY(6.5px) rotate(45deg);
   }
 
   .navbar__menu-btn.open span:last-child {
-    transform: translateY(-3.25px) rotate(-45deg);
+    transform: translateY(-6.5px) rotate(-45deg);
   }
 
   .navbar__mobile-menu {
@@ -224,6 +226,17 @@ const navLinks = [
       display: flex;
     }
   }
+
+  .navbar__menu-btn,.navbar__theme-toggle {width:44px;height:44px}
+  .navbar__link {font-size:1rem}
+  @media(max-width:640px){.navbar__right{gap:3px}}
+  @media(min-width:641px){.navbar__mobile-menu.open{display:none}}
+
+  @media(max-width:640px){
+    :global(body:has(.portfolio-page)) .navbar__inner {padding-inline:20px 10px}
+    :global(body:has(.portfolio-page)) .navbar__menu-btn span {width:20px}
+    :global(body:has(.portfolio-page)) .navbar__right:not(:has(.open)) .navbar__theme-toggle {display:none}
+  }
 </style>
 
 <script>
@@ -242,8 +255,15 @@ const navLinks = [
   menuToggle?.addEventListener('click', () => {
     menuToggle.classList.toggle('open');
     mobileMenu?.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',String(menuToggle.classList.contains('open')));
   });
 
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && menuToggle?.classList.contains('open')){
+      menuToggle.click();
+      menuToggle.focus();
+    }
+  });
   // Hide navbar on scroll down, show on scroll up
   let lastScroll = 0;
   const navbar = document.getElementById('navbar');
@@ -253,6 +273,7 @@ const navLinks = [
       navbar?.classList.add('hidden');
       // Close mobile menu when hiding navbar
       menuToggle?.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded','false');
       mobileMenu?.classList.remove('open');
     } else {
       navbar?.classList.remove('hidden');

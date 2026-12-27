@@ -3,7 +3,7 @@
    Aesthetic: Editorial minimalism meets warmth
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400&display=swap');
+@import './reading.css';
 @import './portfolio-grid.css';
 
 /* ---- Theme Variables ---- */
@@ -350,4 +350,75 @@ p {
   outline: 2px solid var(--text-accent);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* Imported articles use the existing prose styles. */
+.wp-article { overflow-wrap: anywhere; }
+.wp-article figure { margin-inline: 0; }
+.wp-article img { max-width: 100%; height: auto; }
+.wp-article pre { white-space: pre-wrap; }
+.wp-article figcaption { margin-bottom: 1.4em; font-style: italic; }
+
+/* Comfortable reading and higher contrast in both themes. */
+[data-theme="light"] {--text-secondary:#534e49;--text-tertiary:#706861;--text-accent:#aa412b}
+[data-theme="dark"] {--text-secondary:#d2cbc3;--text-tertiary:#afa69e;--tag-text:#e5dcd3}
+.prose {font-size:clamp(1.08rem,1.45vw,1.2rem);line-height:1.74;overflow-wrap:anywhere}
+.prose p {margin-bottom:1.25em}
+.prose iframe {width:100%;max-width:100%;aspect-ratio:16/9;height:auto}
+.prose img {max-width:100%;height:auto}
+a,button,input {touch-action:manipulation}
+a:focus-visible,button:focus-visible {outline:3px solid var(--text-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+@media(min-width:641px) {
+ .work-tabs .work-choice {display:none}
+}
+@media(max-width:640px) {
+ .work-tabs .desktop-category {display:none}
+ .library-list .work-tabs {font-size:clamp(13px,3.8vw,15px)}
+}
+body:has(.contact-page) {display:flex;flex-direction:column;min-height:100dvh}
+body:has(.contact-page) main {flex:1;display:grid}
+body:has(.contact-page) .footer {margin:0;padding:12px 0}
+body main section.contact-page:first-child {min-height:0;display:grid;align-items:center;padding:80px 0 16px}
+@media(max-height:710px){body:has(.contact-page) .footer {padding:6px 0}}
+
+/* Keep the full biography and actions together. */
+body:has(.about-page) {min-height:100dvh;display:flex;flex-direction:column}
+body:has(.about-page) main {display:grid;flex:1}
+body:has(.about-page) .footer {padding:10px 0;margin:0}
+main section.about-page:first-child {min-height:0;display:grid;align-items:center;padding:80px 0 16px}
+main .about-page .about-page__layout {max-width:1110px;margin:auto;align-items:center;gap:clamp(24px,3.25vw,48px)}
+main .about-page .about-page__portrait-frame {max-width:min(100%,calc((100dvh - 148px)*.75));margin:auto}
+main .about-page .about-page__headline {font-size:clamp(26px,3.1vw,40px);margin-bottom:clamp(12px,2.2dvh,24px)}
+main .about-page .about-page__para {max-width:630px;line-height:1.54;font-size:clamp(15px,1.4vw,17px);margin-bottom:clamp(10px,1.9dvh,18px)}
+main .about-page .about-page__links {margin-top:clamp(14px,2.8dvh,26px);gap:12px}
+main .about-page .about-page__link {display:inline-flex;justify-content:center;align-items:center;padding:0 22px;min-height:46px;border-radius:50px;background:var(--tag-bg);color:var(--text-primary);border:1px solid var(--border-medium);font-weight:500;white-space:nowrap}
+main .about-page .about-page__link:first-child {background:var(--text-primary);color:var(--bg-primary)}
+main .about-page .about-page__link:hover {opacity:1;border-color:var(--text-accent);box-shadow:0 0 0 1px var(--text-accent)}
+@media(max-height:700px),(max-width:768px){
+ body:has(.about-page) .footer {padding:5px 0}
+ main section.about-page:first-child {padding:74px 0 10px}
+ main .about-page .about-page__para {font-size:15px;line-height:1.4;margin-bottom:9px}
+ main .about-page .about-page__headline {margin-bottom:12px;font-size:clamp(24px,2.6vw,32px)}
+ main .about-page .about-page__links {margin-top:12px}
+}
+
+@media(max-width:768px){
+ main section.about-page:first-child {padding:84px 0 16px}
+ main .about-page .about-page__layout {max-width:560px;gap:28px}
+ main .about-page .about-page__portrait-frame {width:280px;max-width:100%;margin:0}
+ main .about-page .about-page__links {gap:9px;margin-top:24px}
+ main .about-page .about-page__link {flex:1;min-height:44px;padding:0 4px;font-size:14px}
+ main .about-page .about-page__headline {font-size:clamp(28px,8vw,36px);margin-bottom:28px}
+ main .about-page .about-page__para {font-size:clamp(15.2px,4.2vw,17px);line-height:1.8;margin-bottom:20px}
+}
+@media(max-width:640px){
+ .library-list .reading-list {gap:21px}
+ .reading-list li+li {position:relative}
+ .reading-list li+li::before {content:"";position:absolute;top:-11px;left:0;right:0;height:1px;background:var(--border-light)}
 }

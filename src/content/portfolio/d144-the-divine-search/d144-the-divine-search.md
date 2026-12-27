@@ -22,6 +22,8 @@ When Shiva posed his doubt, Lord Vishnu smiled in his quintessential style. But 
 
 Now there were three Gods searching for an answer.
 
+<img src="/archive/d144-0.webp" loading="lazy" alt="the divine search"/>
+
 Lord Vishnu proposed to ask Lady Saraswati. Initially hesitant, they all agreed.
 
 The three Lords went to her office.

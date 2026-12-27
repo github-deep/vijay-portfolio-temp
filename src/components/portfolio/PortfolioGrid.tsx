@@ -54,16 +54,32 @@ function matchesDateQuery(dateStr: string, query: string): boolean {
   return false;
 }
 
+const tabs = [
+  ['all','All'], ['writings','Stories'], ['films','Films'], 
+  ['data-science','AI'], ['cycling','Cycling']
+];
+const highlights = ['d143-urinate-farther-dream-further','d123-fallen-leaves','d134-baap-ka-road'];
+const priority = (slug:string) => {
+  const index = highlights.indexOf(slug);
+  return index < 0 ? highlights.length : index;
+};
+type Order = 'highlights' | 'newest' | 'oldest';
+
 export default function PortfolioGrid({ posts, categories }: Props) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'newest' | 'oldest'>('newest');
+  const [sortBy, setSortBy] = useState<Order>('newest');
   const [currentPage, setCurrentPage] = useState(1);
+
+  const [searchOpen, setSearchOpen] = useState(false);
+  const extra = categories.filter(c=>!tabs.some(([id])=>id===c.id));
+  const moreActive = extra.some(c=>c.id===activeCategory);
+  const categoryName = (id:string) => tabs.find(([key])=>key===id)?.[1] ?? categories.find(c=>c.id===id)?.label ?? 'All categories';
 
   // Read initial category from URL params
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const cat = params.get('category');
+    const cat = params.get('category')==='ai' ? 'data-science' : params.get('category');
     if (cat && categories.some(c => c.id === cat)) {
       setActiveCategory(cat);
     }
@@ -92,6 +108,7 @@ export default function PortfolioGrid({ posts, categories }: Props) {
     }
 
     result.sort((a, b) => {
+      if (sortBy === 'highlights') return priority(a.slug) - priority(b.slug);
       const dateA = new Date(a.date).getTime();
       const dateB = new Date(b.date).getTime();
       return sortBy === 'newest' ? dateB - dateA : dateA - dateB;
@@ -106,178 +123,90 @@ export default function PortfolioGrid({ posts, categories }: Props) {
     currentPage * POSTS_PER_PAGE
   );
 
+  const selectCategory = (id:string) => {
+    setActiveCategory(id);
+    if (window.location.protocol.startsWith('http')) {
+      const url = new URL(window.location.href);
+      if(id==='all') url.searchParams.delete('category');
+      else url.searchParams.set('category',id);
+      window.history.replaceState(null,'',url);
+    }
+  };
   const clearFilters = () => {
-    setActiveCategory('all');
+    selectCategory('all');
     setSearchQuery('');
+    setSortBy('newest');
     setCurrentPage(1);
   };
 
-  // Generate page numbers to display
-  const getPageNumbers = (): (number | '...')[] => {
-    if (totalPages <= 5) {
-      return Array.from({ length: totalPages }, (_, i) => i + 1);
-    }
-    const pages: (number | '...')[] = [1];
-    if (currentPage > 3) pages.push('...');
-    for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
-      pages.push(i);
-    }
-    if (currentPage < totalPages - 2) pages.push('...');
-    pages.push(totalPages);
-    return pages;
+  const turnPage = (offset:number) => {
+    setCurrentPage(page=>page+offset);
+    window.scrollTo({top:0,behavior:'instant'});
   };
+  const isFiltered = activeCategory!=='all' || sortBy!=='newest';
+  const closeSearch = () => {setSearchOpen(false);setSearchQuery('')};
 
   return (
-    <div className="pg">
-      {/* Filter Bar */}
-      <div className="pg__filters">
-        {/* Search + Sort row */}
-        <div className="pg__filter-row">
-          <div className="pg__search">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg>
-            <input
-              type="text"
-              placeholder="Search title, tags, date..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pg__search-input"
-            />
-            {searchQuery && (
-              <button
-                className="pg__search-clear"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-            )}
-          </div>
-          <button
-            className="pg__sort-btn"
-            onClick={() => setSortBy(prev => prev === 'newest' ? 'oldest' : 'newest')}
-            title={sortBy === 'newest' ? 'Showing newest first' : 'Showing oldest first'}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: sortBy === 'oldest' ? 'scaleY(-1)' : 'none' }}>
-              <path d="M3 8l4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/>
-            </svg>
-            <span className="pg__sort-label">{sortBy === 'newest' ? 'Newest' : 'Oldest'}</span>
-          </button>
-        </div>
-
-        {/* Category pills */}
-        <div className="pg__pills">
-          <button
-            className={`pg__pill ${activeCategory === 'all' ? 'active' : ''}`}
-            onClick={() => setActiveCategory('all')}
-          >
-            All
-          </button>
-          {categories.map(cat => (
-            <button
-              key={cat.id}
-              className={`pg__pill ${activeCategory === cat.id ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat.id)}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+    <div className="library-list" onKeyDown={event=>{
+      if(event.key==='Escape'){
+        closeSearch();
+      }
+    }}>
+      <header className="list-head">
+        <h1>Explore</h1>
+        <button aria-label={searchOpen?'Close search':'Search posts'} aria-expanded={searchOpen}
+          onClick={()=>searchOpen?closeSearch():setSearchOpen(true)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+            {searchOpen?<path d="M5 5l14 14M5 19L19 5"/>:<><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></>}
+          </svg>
+        </button>
+        <label className="work-choice">
+          Sort {sortBy==='oldest'?'↑':'↓'}
+          <select aria-label="Sort" value={sortBy} onChange={e=>setSortBy(e.target.value as Order)}>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="highlights">Highlights first</option>
+          </select>
+        </label>
+      </header>
+      <div className="work-tabs" role="group" aria-label="Categories">
+        {tabs.map(([id,label])=><button key={id} aria-pressed={activeCategory===id}
+          onClick={()=>selectCategory(id)}>{label}</button>)}
+        {extra.map(c=><button className="desktop-category" key={c.id} aria-pressed={activeCategory===c.id}
+          onClick={()=>selectCategory(c.id)}>{c.label}</button>)}
+        <label className="work-choice" data-active={moreActive}>
+          More
+          <select aria-label="More categories" value={moreActive?activeCategory:''} onChange={e=>selectCategory(e.target.value)}>
+            <option value="" disabled>More categories</option>
+            {extra.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
+          </select>
+        </label>
       </div>
-
-      {/* Results count */}
-      <div className="pg__results-count">
-        {filteredPosts.length} {filteredPosts.length === 1 ? 'piece' : 'pieces'}
-        {activeCategory !== 'all' && (
-          <span> in {categories.find(c => c.id === activeCategory)?.label}</span>
-        )}
-        {totalPages > 1 && (
-          <span> · page {currentPage} of {totalPages}</span>
-        )}
+      {searchOpen && <input className="list-search" type="search" autoFocus value={searchQuery}
+        onChange={e=>setSearchQuery(e.target.value)} aria-label="Search posts" placeholder="Search titles, tags or dates" />}
+      <div role="status" className="list-status">
+        {(isFiltered||searchQuery.trim()) && <>
+          <span>{[activeCategory!=='all' && categoryName(activeCategory),sortBy==='oldest' && 'Oldest first',sortBy==='highlights' && 'Highlights first',filteredPosts.length+' '+(filteredPosts.length===1?'post':'posts')].filter(Boolean).join(' · ')}</span>
+          <button onClick={clearFilters}>Reset</button>
+        </>}
       </div>
-
-      {/* Grid */}
-      {paginatedPosts.length > 0 ? (
-        <>
-          <div className="pg__grid">
-            {paginatedPosts.map((post, i) => (
-              <a
-                key={post.slug}
-                href={`/portfolio/${post.slug}`}
-                className="pg__card"
-                style={{ animationDelay: `${Math.min(i * 0.04, 0.4)}s` }}
-              >
-                <div className="pg__card-image">
-                  {post.thumbnail ? (
-                    <img src={post.thumbnail} alt={post.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  ) : (
-                    <div className="pg__card-placeholder">
-                      <span>{post.category === 'films' ? '🎬' : post.category === 'cycling' ? '🚴' : '✍️'}</span>
-                    </div>
-                  )}
-                </div>
-                <div className="pg__card-body">
-                  <div className="pg__card-tags">
-                    <span className="pg__card-tag pg__card-tag--cat">{post.category.replace(/-/g, ' ')}</span>
-                    {post.tags.slice(0, 2).map(tag => (
-                      <span key={tag} className="pg__card-tag">{tag}</span>
-                    ))}
-                  </div>
-                  <h3 className="pg__card-title">{post.title}</h3>
-                  <p className="pg__card-desc">{post.description}</p>
-                  <time className="pg__card-date">
-                    {new Date(post.date).toLocaleDateString('en-US', {
-                      month: 'short', day: 'numeric', year: 'numeric'
-                    })}
-                  </time>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="pg__pagination">
-              <button
-                className="pg__page-btn pg__page-prev"
-                disabled={currentPage === 1}
-                onClick={() => { setCurrentPage(p => p - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              >
-                ‹ Prev
-              </button>
-              <div className="pg__page-numbers">
-                {getPageNumbers().map((page, i) =>
-                  page === '...' ? (
-                    <span key={`dots-${i}`} className="pg__page-dots">…</span>
-                  ) : (
-                    <button
-                      key={page}
-                      className={`pg__page-btn pg__page-num ${currentPage === page ? 'active' : ''}`}
-                      onClick={() => { setCurrentPage(page); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    >
-                      {page}
-                    </button>
-                  )
-                )}
-              </div>
-              <button
-                className="pg__page-btn pg__page-next"
-                disabled={currentPage === totalPages}
-                onClick={() => { setCurrentPage(p => p + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              >
-                Next ›
-              </button>
-            </div>
-          )}
-        </>
-      ) : (
-        <div className="pg__empty">
-          <p>No pieces match your filters.</p>
-          <button onClick={clearFilters}>Clear all filters</button>
-        </div>
-      )}
+      <ul className="reading-list">
+        {paginatedPosts.map(post=>(
+          <li key={post.slug}>
+            <a href={'/portfolio/'+post.slug} aria-label={post.title}>
+              {post.thumbnail && <img src={post.thumbnail} loading="lazy" alt=""/>}
+              <span>{activeCategory==='data-science'?'AI':categoryName(post.category)}</span>
+              <h2>{post.title.replace(/^D\d+\s*[–—-]\s*(?=\S)/,'')}</h2>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {!filteredPosts.length && <p className="list-empty">No matching posts. Try another search or reset your filters.</p>}
+      {totalPages>1 && <nav className="list-pages" aria-label="Archive pages">
+        <button disabled={currentPage===1} onClick={()=>turnPage(-1)}>← Previous</button>
+        <span>{currentPage} / {totalPages}</span>
+        <button disabled={currentPage===totalPages} onClick={()=>turnPage(1)}>Next →</button>
+      </nav>}
     </div>
   );
 }

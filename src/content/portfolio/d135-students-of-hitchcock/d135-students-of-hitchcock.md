@@ -3,7 +3,7 @@ title: "D135 – Students of Hitchcock"
 description: "On suspense, Kaun, and a scene in Weapons that channels the master."
 date: 2025-09-25
 tags: ["thoughts", "cinema", "suspense"]
-category: "writings"
+category: "films"
 thumbnail: "./thumbnail.jpg"
 featured: false
 ---

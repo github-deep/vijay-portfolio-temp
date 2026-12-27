@@ -1,24 +1,16 @@
 ---
+import { getImage } from "astro:assets";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/siteConfig';
 import { getCollection } from 'astro:content';
 
 const allPosts = await getCollection('portfolio', ({ data }) => !data.draft);
-const featuredPosts = allPosts
-  .filter(p => p.data.featured)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const latestPosts = allPosts
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()
+    || Number(b.data.title.match(/^D(\d+)/)?.[1] ?? 0) - Number(a.data.title.match(/^D(\d+)/)?.[1] ?? 0))
   .slice(0, 3);
 
-// SVG icon map for categories (Lucide-style line icons)
-const categoryIcons: Record<string, string> = {
-  writings: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
-  films: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>`,
-  cycling: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>`,
-  'road-to-wisdom': `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg>`,
-  'data-science': `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>`,
-  books: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
-  posters: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`,
-};
+import {categoryIcons} from '../data/categoryIcons';
 ---
 
 <BaseLayout>
@@ -27,23 +19,14 @@ const categoryIcons: Record<string, string> = {
     <div class="hero__inner container">
       <div class="hero__row">
         <div class="hero__content">
-          <h1 class="hero__tagline animate-fade-up">
-            {siteConfig.tagline.split(' ').map((word, i) => (
-              <span class="hero__word" style={`animation-delay: ${i * 0.06}s`}>
-                {word}
-              </span>
-            ))}
-          </h1>
-          <p class="hero__subtitle animate-fade-up delay-3">
-            {siteConfig.description}
-          </p>
+          <h1 class="hero__tagline animate-fade-up">My world consists of <span class="highlight">stories</span>, <span class="highlight">algorithms</span>, <span class="highlight">cinema</span>, <span class="highlight">books</span>, <span class="highlight">cycling</span>, <span class="highlight">whiskey</span>, and philosophies, which I twist and turn to my convenience.</h1>
           <div class="hero__cta animate-fade-up delay-4">
-            <a href="/portfolio" class="btn-primary">View my work</a>
-            <a href="/about" class="btn-ghost">About me</a>
+            <a href="/portfolio" class="btn-primary">Explore My Work</a>
+            <a href="/about" class="btn-ghost">About Me</a>
           </div>
         </div>
         <div class="hero__image animate-fade-in delay-3">
-          <img src="/images/vijay-portrait.jpg" alt="Vijay Pratap" />
+          <img fetchpriority="high" src="/images/vijay-writing.webp" alt="Vijay Pratap writing in a notebook by lamplight" width="2048" height="1536" />
         </div>
       </div>
       <div class="hero__scroll-hint animate-fade-in delay-5">
@@ -62,7 +45,7 @@ const categoryIcons: Record<string, string> = {
     <div class="container">
       <h2 class="section-title">Explore</h2>
       <div class="categories__grid">
-        {siteConfig.categories.map((cat, i) => (
+        {siteConfig.categories.filter(cat=>allPosts.some(p=>p.data.category===cat.id)).map((cat, i) => (
           <a 
             href={`/portfolio?category=${cat.id}`} 
             class="category-tile"
@@ -78,20 +61,20 @@ const categoryIcons: Record<string, string> = {
     </div>
   </section>
 
-  <!-- Featured Work -->
-  {featuredPosts.length > 0 && (
+  <!-- Latest Posts -->
+  {latestPosts.length > 0 && (
     <section class="featured">
       <div class="container">
         <div class="featured__header">
-          <h2 class="section-title">Featured</h2>
+          <h2 class="section-title">Latest Posts</h2>
           <a href="/portfolio" class="featured__view-all">View all →</a>
         </div>
         <div class="featured__grid">
-          {featuredPosts.map((post, i) => (
+          {latestPosts.map(async (post, i) => (
             <a href={`/portfolio/${post.slug.split('/')[0]}`} class="featured-card" style={`animation-delay: ${0.1 + i * 0.1}s`}>
               <div class="featured-card__image">
                 {post.data.thumbnail ? (
-                  <img src={post.data.thumbnail.src} alt={post.data.title} loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+                  <img src={(await getImage({src:post.data.thumbnail,width:800,format:"webp"})).src} alt={post.data.title.replace(/^D\d+\s*[–—-]\s*/i,'')} loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
                 ) : (
                   <div class="featured-card__placeholder">
                     <div set:html={categoryIcons[post.data.category] || ''} />
@@ -99,14 +82,9 @@ const categoryIcons: Record<string, string> = {
                 )}
               </div>
               <div class="featured-card__body">
-                <div class="featured-card__tags">
-                  <span class="tag tag--accent">{post.data.category.replace(/-/g, ' ')}</span>
-                  {post.data.tags.slice(0, 2).map((tag: string) => (
-                    <span class="tag">{tag}</span>
-                  ))}
-                </div>
-                <h3 class="featured-card__title">{post.data.title}</h3>
-                <p class="featured-card__desc">{post.data.description}</p>
+                
+                <h3 class="featured-card__title">{post.data.title.replace(/^D\d+\s*[–—-]\s*/i,'')}</h3>
+                <p class="featured-card__desc">{post.data.logline ?? post.data.description}</p>
                 <time class="featured-card__date">
                   {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                 </time>
@@ -147,11 +125,6 @@ const categoryIcons: Record<string, string> = {
     gap: var(--space-xl);
   }
 
-  .hero__content {
-    max-width: 720px;
-    flex: 1;
-  }
-
   .hero__image {
     flex-shrink: 0;
     width: min(320px, 28vw);
@@ -167,10 +140,19 @@ const categoryIcons: Record<string, string> = {
     display: block;
   }
 
+  @media (max-width: 900px) {
+    .hero__image { width: 29vw; }
+  }
+
+  .hero__content {
+    flex: 1;
+    max-width: 720px;
+  }
+
   .hero__tagline {
     font-family: var(--font-display);
     font-weight: 700;
-    font-style: italic;
+    font-style: normal;
     color: var(--text-primary);
     margin-bottom: var(--space-md);
     letter-spacing: -0.02em;
@@ -463,12 +445,6 @@ const categoryIcons: Record<string, string> = {
     margin-top: var(--space-sm);
   }
 
-  @media (max-width: 900px) {
-    .hero__image {
-      display: none;
-    }
-  }
-
   @media (max-width: 640px) {
     .hero__inner {
       padding-top: 15vh;
@@ -509,5 +485,76 @@ const categoryIcons: Record<string, string> = {
     .featured__grid {
       grid-template-columns: 1fr;
     }
+  }
+
+  .hero, .hero__inner { min-height: 0; }
+  .hero__inner { padding-block: 12px 40px; }
+  .hero__scroll-hint { display:none; }
+  .hero__tagline { font-size:clamp(2.3rem,5.55vw,4.16rem); line-height:1.12; text-wrap:balance; }
+  @media (min-width:701px) {
+    .hero__row { gap: clamp(20px, 2.5vw, 32px); }
+    .hero__image { width:46%; aspect-ratio:5 / 4; min-height:320px; }
+    .hero__image img { object-position:50% 31%; }
+  }
+  .hero__content { min-width:0; }
+  .hero__subtitle { line-height:1.6; }
+  .categories { padding-top:0; }
+  .categories__grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .category-tile__desc, .featured-card__desc { font-size:.96rem; line-height:1.5; }
+  .featured__grid { gap:18px; }
+  .featured-card__title { font-size:1.3rem; margin-bottom:8px; }
+  .featured-card__date { font-size:.875rem; }
+  .featured__view-all { padding-block:10px; }
+  @media(max-width:900px) {
+    .hero__cta { gap:12px; }
+    .btn-primary,.btn-ghost { padding:12px 22px; }
+    .categories__grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media(max-width:700px) {
+    .hero__inner { padding-block:20px 38px; max-width:none; }
+    .hero__row { flex-direction:column-reverse; gap:22px; align-items:stretch; }
+    .hero__image { display:block; width:100%; aspect-ratio:1.65; max-height:290px; }
+    .hero__image img { object-position:50% 32%; }
+    .hero__tagline { font-size:clamp(1.9rem,9.4vw,2.85rem); margin-bottom:14px; line-height:1.16; }
+    .hero__subtitle { font-size:1.04rem; margin-bottom:20px; }
+    .hero__cta { display:grid; grid-template-columns: 1.38fr 1fr; gap:10px; }
+    .btn-primary,.btn-ghost { justify-content:center; padding:12px 4px; min-height:48px; font-size:clamp(.9rem,4vw,1rem); }
+    .category-tile { padding:14px; }
+    .categories__grid { gap:10px; }
+    .category-tile__label { font-size:1.08rem; }
+    .category-tile__desc { font-size:.875rem; }
+    .featured__grid { grid-template-columns:1fr; }
+    .section-title { font-size:1.75rem; }
+  }
+  @media(max-width:360px){.category-tile {padding:11px}.category-tile__label{font-size:1rem}}
+
+
+  /* Keep Explore below the initial mobile viewport, even as the address bar changes. */
+  @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+    .hero { min-height: 100vh; min-height: 100dvh; align-items: center; }
+    .hero__inner { min-height: 0; }
+    .categories { padding-top: 16px; }
+  }
+  @media (max-width: 700px) and (min-height: 740px) {
+    .hero__image { aspect-ratio: 4 / 3; max-height: 36dvh; }
+    .hero__row { gap: clamp(24px, 4dvh, 42px); }
+  }
+  @media (max-width: 700px) and (max-height: 660px) {
+    .hero__inner { padding-block: 12px 16px; }
+    .hero__row { gap: 14px; }
+    .hero__image { max-height: 30vh; max-height: 30dvh; }
+    .hero__subtitle { font-size: 1rem; margin-bottom: 14px; }
+  }
+
+  .hero__row .hero__image {aspect-ratio:4/3;min-height:0;max-height:none}
+  .hero__image img {object-fit:contain;object-position:center}
+  .hero__tagline {font-size:clamp(26px,3.12vw,40px);line-height:1.18;margin-bottom:26px;text-wrap:pretty}
+  @media(max-width:700px){
+    .hero__tagline {font-size:clamp(21px,min(6.8vw,3.5dvh),32px);margin-bottom:20px}
+    .hero__row .hero__image {width:100%;align-self:center}
+  }
+  @media(max-width:700px) and (max-height:680px){
+    .hero__row .hero__image {width:100%}
+    .hero__tagline {margin-bottom:14px}
   }
 </style>

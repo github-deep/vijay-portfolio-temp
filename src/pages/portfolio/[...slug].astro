@@ -1,10 +1,11 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../../data/siteConfig';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('portfolio');
+  const posts = await getCollection('portfolio', ({data})=>!data.draft);
   return posts.map(post => {
     const cleanSlug = post.slug.split('/')[0];
     return {
@@ -15,6 +16,11 @@ export async function getStaticPaths() {
 }
 
 const { post, cleanSlug } = Astro.props;
+const socialImage = post.data.thumbnail ? (await getImage({
+  src: post.data.thumbnail,
+  width: Math.min(800, post.data.thumbnail.width),
+  format: 'webp',
+})).src : undefined;
 const { Content } = await post.render();
 
 const formattedDate = post.data.date.toLocaleDateString('en-US', {
@@ -29,31 +35,18 @@ const encodedUrl = encodeURIComponent(pageUrl);
 const encodedTitle = encodeURIComponent(post.data.title);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} ogImage={post.data.thumbnail?.src}>
+<BaseLayout title={post.data.title} description={post.data.description} ogImage={socialImage}>
   <article class="post-page">
     <div class="container">
-      <!-- Back link -->
-      <a href="/portfolio" class="post-page__back animate-fade-in">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-        Back to work
-      </a>
-
       <!-- Header -->
       <header class="post-page__header animate-fade-up">
         <div class="post-page__meta">
-          <span class="post-page__category">{post.data.category.replace(/-/g, ' ')}</span>
+          <span class="post-page__category">{siteConfig.categories.find(c => c.id === post.data.category)?.label}</span>
           <span class="post-page__sep">·</span>
           <time>{formattedDate}</time>
         </div>
         <h1 class="post-page__title">{post.data.title}</h1>
-        <p class="post-page__description">{post.data.description}</p>
-        <div class="post-page__tags">
-          {post.data.tags.map((tag: string) => (
-            <span class="post-page__tag">{tag}</span>
-          ))}
-        </div>
+        {!post.data.source && <p class="post-page__description">{post.data.description}</p>}
       </header>
 
       <!-- Content -->
@@ -73,10 +66,13 @@ const encodedTitle = encodeURIComponent(post.data.title);
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
             <span class="post-page__share-text">WhatsApp</span>
           </a>
-          <a class="post-page__share-btn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
-            <span class="post-page__share-text">LinkedIn</span>
-          </a>
+          <button type="button" class="post-page__share-btn" id="share-instagram" title="Share via Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.3" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="post-page__share-text">Instagram</span>
+          </button>
+          <span id="instagram-help" role="status" hidden style="flex-basis:100%;font-size:.9rem">
+            <span></span> 
+          </span>
           <button class="post-page__share-btn post-page__share-native" id="share-native" title="Share">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
             <span class="post-page__share-text">More</span>
@@ -87,7 +83,7 @@ const encodedTitle = encodeURIComponent(post.data.title);
       <!-- Footer nav -->
       <div class="post-page__footer">
         <a href="/portfolio" class="post-page__footer-link">
-          ← Browse all work
+          ← Read Other Stories
         </a>
       </div>
     </div>
@@ -153,22 +149,6 @@ const encodedTitle = encodeURIComponent(post.data.title);
     margin-bottom: var(--space-lg);
   }
 
-  .post-page__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-  }
-
-  .post-page__tag {
-    display: inline-block;
-    padding: 3px 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    border-radius: 100px;
-  }
 
   .post-page__content {
     margin-bottom: var(--space-lg);
@@ -341,6 +321,15 @@ const encodedTitle = encodeURIComponent(post.data.title);
   .post-page__footer-link:hover {
     color: var(--text-accent);
   }
+
+  .post-page > .container { max-width:calc(var(--content-width) + 2 * var(--space-lg)); }
+  .post-page__title { line-height:1.22; overflow-wrap:anywhere; }
+  .post-page__meta,.post-page__share-buttons,.post-page__share {flex-wrap:wrap}
+  .post-page__share-btn {min-height:44px;min-width:44px;justify-content:center}
+  .post-page__back { min-height:44px; font-size:.96rem;margin-bottom:14px }
+  .post-page__content :global(iframe) { max-width:100%; }
+  @media(max-width:640px){.post-page {padding-top:74px}.post-page__meta {font-size:.82rem}.post-page__title{font-size:1.9rem}}
+
 </style>
 
 <script define:vars={{ pageUrl, pageTitle: post.data.title }}>
@@ -365,6 +354,23 @@ const encodedTitle = encodeURIComponent(post.data.title);
       document.execCommand('copy');
       document.body.removeChild(input);
     }
+  });
+
+  document.getElementById('share-instagram')?.addEventListener('click',async ()=>{
+    const help=document.getElementById('instagram-help');
+    help.hidden=true;
+    if(navigator.share){
+      try { await navigator.share({title:pageTitle,url:pageUrl}); return; }
+      catch(error){ if(error.name==='AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      help.querySelector('span').textContent='Link copied. Paste it into an Instagram message.';
+    } catch {
+      help.querySelector('span').textContent='Copy this link for Instagram: '+pageUrl;
+      help.style.overflowWrap='anywhere';
+    }
+    help.hidden=false;
   });
 
   // Native share (mobile)

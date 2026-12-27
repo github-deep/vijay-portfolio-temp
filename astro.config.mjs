@@ -5,6 +5,7 @@ import remarkDirective from 'remark-directive';
 import { remarkGallery } from './src/plugins/remark-gallery.mjs';
 
 export default defineConfig({
+  site: 'https://vijaypratap.com',
   integrations: [react()],
   markdown: {
     rehypePlugins: [

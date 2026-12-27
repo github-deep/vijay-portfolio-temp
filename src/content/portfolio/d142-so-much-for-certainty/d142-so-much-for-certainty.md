@@ -26,6 +26,8 @@ There were no emotions on her face. She said it as a matter of fact. I stood the
 
 Gathering myself, I walked in and sat on the sofa, as she disappeared into the kitchen. My eyes scanned her house. It was lovely house – orderly, opulent, and comfortable. She has done well with her intelligence, I assumed.
 
+<img src="/archive/d142-0.webp" loading="lazy" alt="so much for certainty"/>
+
 'Where's your husband?', I enquired as she handed me the coffee cup.
 
 'We are going through a divorce. Next month 25th is the final hearing.'

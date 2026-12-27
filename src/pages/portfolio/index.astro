@@ -1,4 +1,5 @@
 ---
+import {getImage} from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PortfolioGrid from '../../components/portfolio/PortfolioGrid';
 import { getCollection } from 'astro:content';
@@ -6,57 +7,41 @@ import { siteConfig } from '../../data/siteConfig';
 
 const allPosts = await getCollection('portfolio', ({ data }) => !data.draft);
 
-const posts = allPosts
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .map(post => ({
+const posts = await Promise.all(allPosts
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()
+    || Number(b.data.title.match(/^D(\d+)/)?.[1] ?? 0) - Number(a.data.title.match(/^D(\d+)/)?.[1] ?? 0))
+  .map(async post => ({
     slug: post.slug.split('/')[0],
     title: post.data.title,
     description: post.data.description,
     date: post.data.date.toISOString(),
     tags: post.data.tags,
     category: post.data.category,
-    thumbnail: post.data.thumbnail?.src,
+    thumbnail: post.data.thumbnail ? (await getImage({src:post.data.thumbnail,width:Math.min(800,post.data.thumbnail.width),format:'webp'})).src : undefined,
     featured: post.data.featured,
-  }));
+  })));
 
-const categories = siteConfig.categories;
+const categories = siteConfig.categories.filter(c=>posts.some(p=>p.category===c.id));
 ---
 
-<BaseLayout title="Portfolio" description="Browse all my work — writings, films, cycling journals, and more.">
+<BaseLayout title="Explore" description="Browse all my work — writings, films, cycling journals, and more.">
   <section class="portfolio-page">
     <div class="container">
-      <div class="portfolio-page__header animate-fade-up">
-        <h1>Work</h1>
-        <p class="portfolio-page__subtitle">Everything I make, all in one place.</p>
-      </div>
       <PortfolioGrid
         client:load
         posts={posts}
         categories={categories}
       />
+<div class="home-return"><a href="/">← Back to Homepage</a></div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .portfolio-page {
-    padding-top: calc(64px + var(--space-sm));
+    padding-top: 64px;
     padding-bottom: var(--space-md);
     min-height: 100vh;
   }
 
-  .portfolio-page__header {
-    margin-bottom: 4px;
-  }
-
-  .portfolio-page__header h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-
-  .portfolio-page__subtitle {
-    font-size: 0.95rem;
-    color: var(--text-tertiary);
-  }
 </style>

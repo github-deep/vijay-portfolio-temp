@@ -29,6 +29,8 @@ He called back the writer as promised and rejected the film.
 
 All without reading the script ever.
 
+<img src="/archive/d147-0.webp" loading="lazy" alt="algorithmic reading"/>
+
 ***
 
 Welcome to the new world!

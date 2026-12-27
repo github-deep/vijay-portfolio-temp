@@ -20,6 +20,8 @@ I'm borrowing his advice given in some other context, but I guess it fits in any
 
 That one advice has stayed with me. It essentially means that in any decision I make, I can't control the outcome. But I can definitely control my actions.
 
+<img src="/archive/d146-0.webp" loading="lazy" alt="you do you"/>
+
 ***
 
 I recently met Pointer, a friend, a loving mother, and a woman with clear thoughts. (I envy her people-handling skills.) She told me something that echoed my mentor's words. She said, 'You do you'.

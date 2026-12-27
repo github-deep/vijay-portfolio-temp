@@ -1,34 +1,37 @@
 export const siteConfig = {
   name: "Vijay Pratap",
-  tagline: "I love writing, and Writing loves me!",
+  tagline: "My world consists of stories, algorithms, cinema, books, cycling, whiskey, and philosophies, which I twist and turn to my convenience.",
   description: "Filmmaker, writer, cyclist, and recovering data scientist. Exploring stories through every medium I can find.",
   url: "https://vijaypratap.com",
 
   social: {
-    email: "hello@vijaypratap.com",
+    phone: "+919886908726",
+    email: "pratap424@gmail.com",
     instagram: "https://instagram.com/vijaypratap",
-    youtube: "https://youtube.com/@vijaypratap",
+    youtube: "https://www.youtube.com/@vijaypratap1124",
     linkedin: "https://linkedin.com/in/vijaypratap",
   },
 
   about: {
-    headline: "Stories find me. I give them shape.",
-    paragraphs: [
-      "I'm Vijay Pratap — a filmmaker, writer, and someone who believes that the best stories are the ones you stumble into by accident.",
-      "I started my career in data science, building models and algorithms. Somewhere along the way, I realized I was more interested in the stories behind the data than the data itself. So I picked up a camera, started writing, and never looked back.",
-      "When I'm not writing or shooting, you'll find me on a bicycle somewhere in the mountains, trying to outrun my own thoughts. It rarely works, but the views are worth it.",
-      "This site is a collection of everything I make — screenplays, films, essays, cycling journals, and the occasional data science piece for old times' sake. It's messy and eclectic, much like the person behind it.",
-    ],
-    portrait: "/images/vijay-portrait.jpg",
-  },
-
+  "headline": "‘That’s interesting’ — these two words have driven me.",
+  "paragraphs": [
+    "I am Vijay Pratap.",
+    "I graduated from the Satyajit Ray Film and Television Institute (SRFTI) in 2026, specializing in Writing.",
+    "I have written and directed several short films and documentaries. My last short film 'What’s In A Name' was selected at IDSFFK 2025. My other short films include 'God Is Watching', 'Unzipped', 'Breaking News'. In addition, I did research for 'Land Of Our Fathers', a documentary on human-elephant conflict, which won at a couple of film festivals.",
+    "My work is inspired by the works of ‘RRR’ — Ram Gopal Varma, Ruskin Bond, and AR Rahman. Among contemporaries, I wouldn’t shy to steal from Jafar Panahi and Sean Baker.",
+    "Prior to filmmaking, I was Head of Data Science. I wrote algorithms and led teams that predicted resignations, pregnancies, medicine refills, cinema tickets, and more. For a decade, I found patterns in data to influence consumers' decisions.",
+    "I’m an electrical engineer by education. As a long-distance cyclist, I have cycled across India. I’m learning piano only to play Hans Zimmer’s Interstellar before I die.",
+    "Apna Friday Aayega!"
+  ],
+  "portrait": "/images/intersection.webp"
+},
   categories: [
-    { id: "writings", label: "Writings", description: "Screenplays, stories, and everything in between" },
-    { id: "films", label: "Films", description: "Documentaries, shorts, and visual experiments" },
-    { id: "cycling", label: "Cycling", description: "Two wheels, open roads, and bad decisions" },
-    { id: "road-to-wisdom", label: "Road to Wisdom", description: "Essays, reflections, and things I'm figuring out" },
-    { id: "data-science", label: "Data Science", description: "The life I left behind (mostly)" },
-    { id: "books", label: "Books", description: "Reviews, notes, and books that changed me" },
+    { id: "writings", label: "Stories", description: "I love writing, and fortunately, writing loves me back!" },
+    { id: "films", label: "Films", description: "Watching a film in a theatre is magic." },
+    { id: "data-science", label: "AI & Data Science", description: "Writing code is strikingly similar to writing stories." },
+    { id: "cycling", label: "Cycling", description: "Riding a bicycle, I'm the luckiest guy in the world." },
+    { id: "books", label: "Books", description: "We live the lives of others when we read their thoughts." },
+    { id: "road-to-wisdom", label: "Road To Wisdom", description: "Life's greatest wisdom is written behind trucks." },
     { id: "posters", label: "Posters", description: "Visual experiments and poster designs" },
   ],
 } as const;
