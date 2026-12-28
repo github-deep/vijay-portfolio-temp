@@ -94,6 +94,10 @@ import { siteConfig } from '../data/siteConfig';
     letter-spacing: -0.01em;
   }
 
+  :global(html[data-theme="dark"]) .bio > .about-page__para:nth-child(-n + 6) {
+    color: #fff;
+  }
+
   .about-page__para {
     font-size: clamp(0.95rem, 1.5vw, 1.05rem);
     color: var(--text-secondary);
@@ -134,5 +138,9 @@ import { siteConfig } from '../data/siteConfig';
     .about-page__portrait-placeholder {
       border-radius: 50%;
     }
+  }
+  .about-page .about-page__headline em,
+  .about-page .bio > .about-page__para:last-of-type {
+    color: var(--text-accent);
   }
 </style>
