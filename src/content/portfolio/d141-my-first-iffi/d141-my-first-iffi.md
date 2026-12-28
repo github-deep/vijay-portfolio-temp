@@ -12,6 +12,8 @@ Among the plethora of film festivals in India, IFFI (International Film Festival
 
 This year was the 56th edition of the event, and my first! Academically, my batch is to attend the event next year, however, I had the urge to attend this year itself. So, I tagged alone with my seniors, who were gracious to accommodate me. Thus started the ~2000 KM, 41 hours train journey to Goa, the permanent venue of IFFI.
 
+<img src="/archive/d141-0.webp" loading="lazy" alt="my first iffi"/>
+
 *
 
 I had no rigid plans at the 8-day event. I'm not a believer of networking for the sake of networking. So, I went with a blank slate to experience whatever comes along. Broadly, I wanted three things:
@@ -36,7 +38,7 @@ It might sound simple, but it was a revelation to me in that room!
 
 I'd ample time on the train to plan what I wanted to watch. And by the end of the festival, I had covered my list and a couple more films, averaging 3 films a day.
 
-![My IFFI Schedule](./event-photo-1.jpg)
+<img src="/archive/d141-1.webp" loading="lazy" alt="Films watched at IFFI"/>
 
 ### Waves Film Bazaar
 
@@ -54,3 +56,5 @@ Next year, if not for script lab, then I must be in the AI Film Hackathon!
 Not surprisingly, I didn't visit a single beach in Goa. In fact, I didn't even venture out anywhere! IFFI in a way consumed me. Overall, I enjoyed the train journey, I enjoyed knowing, interacting, and conversing with 5th batch seniors (at times in stupor!), I enjoyed the films, the events, and the festival vibes. More stories in draft!
 
 It was a celebration of cinema. And next year I hope and aim to celebrate my cinema there!
+
+<img src="/archive/d141-2.webp" loading="lazy" alt="Friends at IFFI"/>

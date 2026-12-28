@@ -3,7 +3,7 @@ title: "D145 – Writing Horror Using Grief, Whiskey, & Weapons"
 description: "A deep dive into the screenplay structure and creative process behind Zach Cregger's horror-mystery film."
 date: 2026-02-09
 tags: ["writing", "film", "screenplay"]
-category: "writings"
+category: "films"
 thumbnail: "./thumbnail.jpg"
 featured: false
 ---
@@ -25,6 +25,8 @@ The logline itself generates an intrigue to know what happened to those kids, wh
 This setup is so much more compelling because it doesn't make sense. And our minds are determined to make sense of things that don't make sense. Now as an audience, we all are in to find out the truth.
 
 The movie poster plays to the intrigue. Just these kids running outside in the middle of the night with their hands out is both creepy and original.
+
+<img src="/archive/d145-0.webp" loading="lazy" alt="writing horror using grief whiskey weapons"/>
 
 However, there are a plethora of other films that have been made with similar intrigue, so what makes Weapons stand out?
 

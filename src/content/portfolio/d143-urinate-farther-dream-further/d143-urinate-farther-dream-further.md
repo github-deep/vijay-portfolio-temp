@@ -24,6 +24,8 @@ I rode pillion on his bike. I could barely walk straight exiting the bar.
 
 'I need to pee.'
 
+<img src="/archive/d143-0.webp" loading="lazy" alt="urinate farther dream further"/>
+
 As we both stood urinating, the fresh cold breeze stirred me up.
 
 “I want to go further in life… very far.”

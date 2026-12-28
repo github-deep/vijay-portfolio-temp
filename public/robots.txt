@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vijaypratap.com/sitemap.xml

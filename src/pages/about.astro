@@ -13,7 +13,7 @@ import { siteConfig } from '../data/siteConfig';
             {siteConfig.about.portrait ? (
               <img
                 src={siteConfig.about.portrait}
-                alt={siteConfig.name}
+                alt="Me at the intersection of Storytelling, Algorithms and Cycling"
                 class="about-page__portrait-img"
               />
             ) : (
@@ -26,14 +26,14 @@ import { siteConfig } from '../data/siteConfig';
 
         <!-- Text content -->
         <div class="about-page__content">
-          <h1 class="about-page__headline animate-fade-up">{siteConfig.about.headline}</h1>
-          {siteConfig.about.paragraphs.map((para, i) => (
-            <p class="about-page__para animate-fade-up" style={`animation-delay: ${0.15 + i * 0.08}s`}>
+          <h1 class="about-page__headline animate-fade-up"><em>‘That’s interesting’</em> — these two words have driven me.</h1>
+          <div class="bio">{siteConfig.about.paragraphs.map((para, i) => (
+            <p class="about-page__para">
               {para}
             </p>
           ))}
 
-          <div class="about-page__links animate-fade-up delay-4">
+          </div><div class="about-page__links animate-fade-up delay-4">
             <a href="/portfolio" class="about-page__link">See my work →</a>
             <a href="/contact" class="about-page__link">Get in touch →</a>
           </div>

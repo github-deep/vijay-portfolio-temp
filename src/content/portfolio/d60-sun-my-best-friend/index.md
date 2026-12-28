@@ -1,0 +1,52 @@
+---
+title: "D60 – Sun, my best friend"
+date: "2020-06-11"
+description: "Sitting on balcony, I look up to the sky, and thank Sun, my best friend. Sun, how do you always cheer me up, I wonder. I’ve…"
+category: "writings"
+tags: []
+source: "https://iamalivee.wordpress.com/2020/06/11/d60-sun-my-best-friend/"
+thumbnail: "./thumbnail.webp"
+---
+
+<div class="wp-article">
+<p>Sitting on balcony, I look up to the sky, and thank Sun, my best friend.</p>
+<p>Sun, how do you always cheer me up, I wonder. I’ve realized over the years that I’m susceptible to changes in light, shade, and sunshine.</p>
+<p>‘<em>What do I refer you as – He/she? Mister Sun or Miss Sun?</em>‘, I enquired.</p>
+<p>‘<em>Does my shine discriminate?</em>‘</p>
+<p>‘<em>He it is’</em>, I told Sun, without acknowledging the deeper message ‘he’ offered.</p>
+<p>As a child, I tried to look at you, but never succeeded. Everything around looked dark, for a few seconds, after these failed attempts. It’s only much later in life I learnt that looking at Sun could damage eyes!</p>
+<p>As far in the past as I can recall, I’ve loved outdoors; out with friends, out in the mud, out in the woods wandering, out on the ground, out on the roads roaming, out on bicycle, just being out for no particular reason. And you were always there to cheer me up.</p>
+<p>Waking up early and being in Sun’s presence after bath is a feeling I have found myself to go back to often; the combination – Bathe and Sun – somehow spirited me! Gloomy weather always seems to dampen my spirits; probably why I don’t like winters!</p>
+<p>I want to meet Sun every day and work with him. But these huge, air-conditioned offices, with all their artificial illumination deny me the pleasure. Has artificial light ever healed a soul? I still don’t understand why offices must be designed in the way they are currently. Do you switch on light at home during daytime? There is so much of light and energy in the sunlight, yet we have workplaces designed to avoid it! These buildings couldn’t stop me from meeting Sun; every office building I’ve worked in I found a place to work in sunlight. When the clouds break up and the Sun comes out, large, yellow splashes of sunshine fall upon my desk, almost immediately I feel active.</p>
+<p>Every evening, when I’m outdoors, I hoped Sun stayed a little longer. In Mumbai, Sun stays with me till around 7:15 PM. But in Bangalore, he stays 30 minutes less.</p>
+<p>‘<em>Oh, he’s going! Someone stop him.</em>‘</p>
+<p>‘<em>He’ll return tomorrow</em>‘, said Moon, embracing me in her lap. She introduced me to her friends every night. She had great many friends; few old, many new.</p>
+<p>I distinctly remember being introduced to <a href="https://en.wikipedia.org/wiki/Ursa_Major">Ursa Major</a>.</p>
+<p>‘<em>Is he your best friend?</em>‘</p>
+<p>‘<em>I’ve many friends, but yes, few are consistently with me</em>‘, she said pointing to Ursa Major and couple of her other friends. They were mesmerising, breathtakingly beautiful!</p>
+<p>‘<em>They too are like Sun</em>‘. I was offended when she said that. There is only one Sun, and he’s my best friend. I was possessive of him.</p>
+<p>‘<em>But my friend Sun is bright and strong and shines through everything. Your friends are barely a blip in the sky</em>‘. Friends defend each other.</p>
+<p>But Moon, with all her calmness, explained, <em>‘that is because they are far away, and your friend Sun is nearb</em>y’.</p>
+<p>I went to sleep mystified that night.</p>
+<p>Next morning when I met Sun, I thanked him. ‘<em>Last night I gathered that there are great many like you out there. But you chose to stay with me and cheer me up. Thank you, Sun.</em>‘</p>
+<p>As with any friendship, we have our differences too. I remember walking through the plains of Gujarat when he shone so much that I fainted after walking few kilometres with him! But his anger is not for long though, at best for 2 months. We never spoke about this, though.</p>
+<p>‘Do y<em>ou realise you folks are very self-centred?</em>‘, he said with grimace.</p>
+<p>‘<em>Oh yes, we are. How else do you think we reached the top of world?</em>‘</p>
+<p>‘<em>Oh no, not that.. I’m saying that your species literally believed that you were the centre of the universe and everyone including me revolved around you humans.</em>‘ He was referring to the <a href="https://en.wikipedia.org/wiki/Geocentric_model">geocentric model</a>, which professed that the Sun, Moon, stars, and planets all orbited Earth.</p>
+<p>Sun’s right. And it baffles me! To put it in perspective, modern humans are 200,000 years old. And we figured out that we revolved around Sun, and not vice-versa just 400 years ago. For 99.8% of humanity we believed we are centre of everything!</p>
+<p>Even Socrates, Plato got it wrong.</p>
+<p>‘<em>Until Leonardo came</em>‘, Sun said with admiration, and added, ‘<em>He was different</em>‘.</p>
+<p>I love Leonardo da Vinci. I was happy to have an admirer of him in Sun. Leonardo figured out that we revolved around Sun. But as it is with Leonardo, he never cared to publish or to preserve his notes. Only one thing mattered to Leonardo – Curiosity. Personally, it’s saddening to learn that only one-fifth of his notes, learning, paintings, and thoughts are known to us. Or should we be thankful for the one-fifth!</p>
+<p>It took 40 years more, after Leonardo, for the world to learn that we revolved around Sun and not vice-versa. Thanks to Nicolaus Copernicus. His findings triggered a revolution – <a href="https://en.wikipedia.org/wiki/Copernican_Revolution">Copernican Revolution</a>, arguably the most defining revolution of humanity. It challenged beliefs, laws and above all religion.</p>
+<p>This revolution consisted of two phases: the first being extremely mathematical in nature and the second phase starting in 1610 with the publication of a pamphlet by Galileo. Galileo Galilei, father of modern science, upon learning Copernicus’s findings, started his own experiments. He too arrived at the same conclusion – we revolve around the Sun. During same period, Johannes Kepler too conducted experiments and arrived at same conclusion.</p>
+<p>Though others defended the findings mathematically, Galileo went <a href="https://en.wikipedia.org/wiki/Galileo_affair">a step</a> further and started spreading this message. This irked the establishment and Catholic Church for this was challenging the beliefs of the holy book. All books, which taught that Earth revolved around Sun, were banned, and Galileo was ordered to abstain from holding, teaching, or defending heliocentric ideas. This didn’t deter Galileo. He went to write <a href="https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems">books</a> on this subject!; and these books turned to be immensely popular. The pressure on Church was mounting. Finally, in 1633, Roman Catholic Church convicted Galileo of “<em>following the position of Copernicus, which is contrary to the true sense and authority of Holy Scripture</em>” and sentenced Galileo to indefinite imprisonment. When Galileo was transferred to another home, in the hills above Florence, under house arrest, he looked up to the sky and down to the ground, and, stamping with his foot, in a contemplative mood, said, ‘<em>And yet it moves</em>‘, referring to the Earth. Galileo was kept under house arrest until his death in 1642.</p>
+<p>‘<em>So, father of modern science gave his life defending you. We did honour you, Sun.</em>‘</p>
+<p>‘<em>And though Plato and Socrates got it wrong, yet both </em><em><a href="https://en.wikipedia.org/wiki/Analogy_of_the_sun">used</a></em><em> you as an analogy for good. Both, when asked, what is good, referred to you, my dear friend, Sun</em>‘.</p>
+<p>It is also interesting to note that there are more songs written on the Moon than on the Sun. Have you noticed? Somehow, we all find Moon more beautiful than Sun!</p>
+<p>‘<em>Oh, you biased species</em>‘, he shrugged. And yet continued,</p>
+<p>‘<em>It was again Leonardo who </em><em><a href="https://en.wikipedia.org/wiki/Planetshine">understood</a></em><em> me well. It is because I shine, Moon shines. Leonardo da Vinci explained the phenomenon in the early 16th century when he realized that both Earth and the Moon reflect sunlight at the same time. Light is reflected from Earth to the Moon and back to Earth as earthshine.</em>‘</p>
+<p><div> <div> <div> <div> <a href="/archive/34229aa7129985466d.webp">   <img alt="Leonardo's sketch" decoding="async" loading="lazy" src="/archive/34229aa7129985466d.webp"/> </a> <div> Leonardo’s sketch </div> </div> </div> <!-- close group --> <div> <div> <a href="/archive/2898abab3deff63be7.webp">   <img alt="Actual image" decoding="async" loading="lazy" src="/archive/2898abab3deff63be7.webp"/> </a> <div> Actual image </div> </div> </div> <!-- close group --> </div> <!-- close row --> </div></p>
+<p>(Left image: Leonardo’s sketch; Right image: taken 400 years later)</p>
+<p>Imagine moon without it’s shine, it’s just another celestial rock! Now every time I listen to a song referring to the Moon, I actually am thinking of the Sun!</p>
+<p>‘<em>Do you love Sun?</em>‘, is a question I’ve asked many of my friends and infatuations. Responses were never serious. But there was this one girl, who resonated. Lying under the cool shade of neem tree, we revered Sun. The fragrance emitting from mud made us belong to earth. Sunlight permeated through the branches and leaves of neem tree, falling on her face. Her nose ring glinted. Her hair shone like the waves shining, on a sunny day, hitting the shores. Her smile, oh it was a delight! It dropped over her face slowly, like sunshine moving over brown hills. She seemed to give out some of the glow that was in her face. I felt it pour over me. We both soaked in sunlight and in each other.</p>
+<p>Every day, the Sun brings a new day, and with him arrive new possibilities! I gather that astronauts in ISS get to see sunrise 15 times a day. Sitting on balcony, I’m thankful to have a sunrise a day. In as many years, wherever I’ve resided, I’ve chosen house with access to plenty of sunlight and a view to the open sky. I sleep with my room window open, ending my day with <a href="https://www.goodreads.com/book/show/34684622-leonardo-da-vinci">Leonardo da Vinci</a>. Dawn gives way to daybreak and daybreak to sunrise. And when the sun bursts through my windows and streams across my little room, I look forward to another day on this planet.</p>&#10; </div>
